@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>VoiceCraft Coach — Practise Speaking &amp; Singing</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1>VoiceCraft Coach</h1>
+            <p id="subtitle">Real-time vocal &amp; speech coach</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="lang-btn" type="button" class="pill-btn">🇺🇸 EN</button>
+          <polli-connect id="polli-connect-btn" budget="5" expiry="7" models="text"></polli-connect>
+        </div>
+      </header>
+
+      <div id="auth-banner" class="auth-banner disconnected">
+        <span id="auth-banner-text">Connect your Pollinations account at the top right for AI coaching feedback.</span>
+      </div>
+
+      <main class="grid">
+        <!-- Practice Studio -->
+        <section class="card studio-card">
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-mode="singing">🎵 <span data-i18n="modeSinging">Singing &amp; Pitch</span></button>
+            <button type="button" class="mode-tab" data-mode="speaking">🎤 <span data-i18n="modeSpeaking">Public Speaking</span></button>
+            <button type="button" class="mode-tab" data-mode="pronunciation">🗣️ <span data-i18n="modePronunciation">Pronunciation</span></button>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span class="label" id="prompt-label">Practice Prompt</span>
+              <button id="next-prompt-btn" type="button" class="mini-btn">↻ <span data-i18n="nextPrompt">Next</span></button>
+            </div>
+            <p id="practice-prompt" class="prompt-text"></p>
+          </div>
+
+          <!-- Reference Tone Bar (Singing) -->
+          <div id="tone-bar" class="tone-bar">
+            <span class="label" data-i18n="refTone">Reference Tone:</span>
+            <div class="tone-buttons">
+              <button type="button" class="tone-btn" data-freq="261.63" data-note="C4">C4</button>
+              <button type="button" class="tone-btn" data-freq="293.66" data-note="D4">D4</button>
+              <button type="button" class="tone-btn" data-freq="329.63" data-note="E4">E4</button>
+              <button type="button" class="tone-btn" data-freq="349.23" data-note="F4">F4</button>
+              <button type="button" class="tone-btn" data-freq="392.00" data-note="G4">G4</button>
+              <button type="button" class="tone-btn" data-freq="440.00" data-note="A4">A4</button>
+            </div>
+          </div>
+
+          <!-- Live Visualizer -->
+          <div class="visualizer-wrap">
+            <canvas id="wave-canvas" width="640" height="140"></canvas>
+            <div class="live-hud">
+              <div class="hud-stat">
+                <span class="hud-label" id="hud-primary-label">Note</span>
+                <strong id="hud-primary-val">--</strong>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label" id="hud-secondary-label">Tuning</span>
+                <strong id="hud-secondary-val">0¢</strong>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label" id="hud-timer-label">Duration</span>
+                <strong id="hud-timer-val">00:00</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transcript / Notes Area -->
+          <div class="transcript-box">
+            <label for="transcript-input" class="label" id="transcript-label">Live Transcript / What you practiced</label>
+            <textarea
+              id="transcript-input"
+              rows="3"
+              placeholder="Press Start Practice and speak or sing — live speech transcript appears here (you can also edit it before asking the AI coach)."
+            ></textarea>
+          </div>
+
+          <!-- Controls -->
+          <div class="studio-actions">
+            <button id="record-btn" type="button" class="primary-btn">🎙️ <span id="record-btn-label">Start Practice</span></button>
+            <button id="analyze-btn" type="button" class="secondary-btn" disabled>✨ <span data-i18n="getFeedback">Get AI Feedback</span></button>
+          </div>
+        </section>
+
+        <!-- Coaching Feedback & History -->
+        <section class="card feedback-card">
+          <div class="card-header">
+            <h2 id="coach-heading">AI Coach Feedback</h2>
+            <span id="model-pill" class="model-pill">openai/gpt-6-luna</span>
+          </div>
+
+          <div id="metrics-summary" class="metrics-summary hidden"></div>
+
+          <div id="feedback-body" class="feedback-body empty">
+            Record a short 5–20 second take, then click “Get AI Feedback” for pitch, pacing, and delivery coaching.
+          </div>
+
+          <div class="history-section">
+            <div class="card-header">
+              <h3 id="history-heading">Recent Sessions</h3>
+              <button id="clear-history-btn" type="button" class="mini-btn">🗑️</button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+            alt="Made with pollinations.ai"
+            height="24"
+          />
+        </a>
+        <span class="footer-note">
+          Built for Pollinations Quest #20022 · Powered by <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">pollinations.ai</a>
+        </span>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
